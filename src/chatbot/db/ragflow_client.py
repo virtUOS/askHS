@@ -1,35 +1,33 @@
 import asyncio
 import os
 import threading
-from typing import Any, List, NamedTuple, Optional
+from typing import Any, List, NamedTuple, Optional, Union
 
 import httpx
 from dotenv import load_dotenv
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 
 from src.chatbot_log.chatbot_logger import logger
 from src.config.core_config import settings
 
 
-class RetrievedDocs(BaseModel):
-    count: int
-    doc_id: str
-    doc_name: str
-
-
 class Chunk(BaseModel):
+    # RAGFlow adds/changes fields between versions; ignore what we don't use.
+    model_config = ConfigDict(extra="ignore")
+
     content: str
     content_ltks: str
     dataset_id: str
-    doc_type_kwd: List
+    # RAGFlow returns '' (str) here, older versions returned a list. Unused downstream.
+    doc_type_kwd: Optional[Union[str, List[str]]] = None
     document_id: str
     document_keyword: str  # documents name
     highlight: Optional[str] = None
     id: str
-    image_id: str
-    important_keywords: List[str]
+    image_id: str = ""
+    important_keywords: List[str] = []
     document_metadata: dict = None
-    positions: List[List[Any]]
+    positions: List[List[Any]] = []
     similarity: float
     term_similarity: float
     vector_similarity: float
@@ -55,7 +53,6 @@ class Chunk(BaseModel):
 
 class RetrievedContentRagflow(BaseModel):
     chunk: Chunk
-    doc_aggs: RetrievedDocs
 
 
 class RAGFlowSingleton:
@@ -153,14 +150,19 @@ class RAGFlowSingleton:
             if resp.status_code == 200:
                 try:
                     r = resp.json()
-                    r_parsed = [
-                        RetrievedContentRagflow(
-                            chunk=Chunk(**chunk), doc_aggs=RetrievedDocs(**docs)
-                        )
-                        for chunk, docs in zip(
-                            r["data"]["chunks"], r["data"]["doc_aggs"]
-                        )
-                    ]
+                    r_parsed = []
+                    for raw_chunk in r["data"]["chunks"]:
+                        try:
+                            r_parsed.append(
+                                RetrievedContentRagflow(chunk=Chunk(**raw_chunk))
+                            )
+                        except Exception:
+                            logger.error(
+                                "Failed to map Ragflow chunk "
+                                f"id={raw_chunk.get('id')} "
+                                f"document={raw_chunk.get('document_keyword')}"
+                            )
+                            raise
                     return r_parsed
                 except Exception as e:
                     logger.error(f"Failed to map Ragflow answer to Model {e}")
