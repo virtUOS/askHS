@@ -70,7 +70,9 @@ async def generate_summary(text: str, query: str) -> str:
     # TODO: Allthough is very unlikely, make sure that the messages length is not greater than llm context window
     try:
         response = await model_registry.llm_optional.llm.ainvoke(messages)
-        summary = response.content
+        # .text, not .content: content can be a list of blocks (Gemini,
+        # reasoning/OpenAI-compatible models); .text always returns a str.
+        summary = response.text
     except:
         logger.error(f"[WEB-SEARCH-SUMMARY] Error while summarizing web content")
         return "Error while summarizing web content"
