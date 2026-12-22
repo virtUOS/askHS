@@ -1,6 +1,6 @@
-# ask.UOS
+# ask.HS
 
-*AI chatbot for applicants and students – get instant answers about studies, teaching, and campus life.*
+**ask.HS** (ask.Hochschule) is an AI chatbot for applicants and students – get instant answers about studies, teaching, and campus life.
 
 [![Docker](https://img.shields.io/badge/Docker-Ready-blue.svg)](https://docker.com)
 [![Python](https://img.shields.io/badge/Python-3.11-green.svg)](https://python.org)
@@ -20,9 +20,9 @@
 
 ## Overview
 
-ask.UOS is designed to provide an interactive interface for users to communicate with a chatbot and access up-to-date university information. It leverages the `LangChain` library for natural language processing and `Streamlit` for the web interface. The system supports both German and English, and can be easily extended to other languages.
+ask.HS is designed to provide an interactive interface for users to communicate with a chatbot and access up-to-date university information. It leverages the `LangChain` library for natural language processing and `Streamlit` for the web interface. The system supports both German and English, and can be easily extended to other languages.
 
-ask.UOS can answer a wide range of general questions about university life in just a few moments, including inquiries about the application process, academic requirements, and various study programs. The chatbot enables users to receive quick support in a conversational manner, without having to wait for office hours or search for the right contact person—available 24/7. For university departments such as student advisory services, the chatbot also helps reduce the volume of support requests.
+ask.HS can answer a wide range of general questions about university life in just a few moments, including inquiries about the application process, academic requirements, and various study programs. The chatbot enables users to receive quick support in a conversational manner, without having to wait for office hours or search for the right contact person—available 24/7. For university departments such as student advisory services, the chatbot also helps reduce the volume of support requests.
 
 ---
 
@@ -41,7 +41,7 @@ ask.UOS can answer a wide range of general questions about university life in ju
 
 ## Translation
 
-ask.UOS supports both German and English, allowing users to switch languages seamlessly. The translation mechanism is implemented using Python’s `gettext` library.
+ask.HS supports both German and English, allowing users to switch languages seamlessly. The translation mechanism is implemented using Python’s `gettext` library.
 
 ### How It Works
 

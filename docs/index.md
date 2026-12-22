@@ -1,6 +1,6 @@
-# ask.UOS Documentation
+# ask.HS Documentation
 
-Documentation for ask.UOS, an AI chatbot for university-related queries.
+Documentation for ask.HS, an AI chatbot for university-related queries.
 
 ## Quick Start
 

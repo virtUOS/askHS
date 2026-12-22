@@ -1,6 +1,6 @@
 # Docker Setup
 
-ask.UOS uses Docker Compose for orchestrating services in production deployments.
+ask.HS uses Docker Compose for orchestrating services in production deployments.
 
 ## Container Architecture
 

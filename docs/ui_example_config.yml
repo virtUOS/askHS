@@ -1,4 +1,4 @@
-# askUOS UI Configuration Example
+# ask.HS UI Configuration Example
 # Copy this file to ui_config.yml and customize with your settings
 
 # Language settings
@@ -12,12 +12,12 @@ legal:
   imprint: "https://my_example.de/impressum/"
 
 api:
-  api_url: "http://caddy/v1" # endpoint to askUOS agent. The api key is in .env.prod STREAMLIT_API_KEY. See Caddy file example.
+  api_url: "http://caddy/v1" # endpoint to ask.HS agent. The api key is in .env.prod STREAMLIT_API_KEY. See Caddy file example.
 
 
 # UI settings
 ui:
-  page_title: "ask.UOS"  # Application name displayed in browser tab
+  page_title: "ask.HS"  # Application name displayed in browser tab
   # Optional. Defaults shown below — either mount your own icon files over
   # these exact paths with the same filenames (see note further down), or
   # point these at wherever you've actually placed your custom icons.

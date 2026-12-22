@@ -1,6 +1,6 @@
 # Configuration
 
-ask.UOS uses YAML files, environment variables, and runtime settings managed through Pydantic models.
+ask.HS uses YAML files, environment variables, and runtime settings managed through Pydantic models.
 
 ## Configuration Files
 

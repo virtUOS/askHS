@@ -1,6 +1,6 @@
 # Architecture Overview
 
-ask.UOS uses a multi-layered architecture with modular components, asynchronous processing, and multiple storage layers.
+ask.HS uses a multi-layered architecture with modular components, asynchronous processing, and multiple storage layers.
 
 ## High-Level Architecture
 

@@ -1,6 +1,6 @@
-## askUOS Installation Guide
+## ask.HS Installation Guide
 
-This guide explains how to deploy the askUOS chatbot using Docker Compose. Caddy is provided as a suggested reverse proxy, but you can use any reverse proxy of your choice (e.g., Nginx).
+This guide explains how to deploy the ask.HS chatbot using Docker Compose. Caddy is provided as a suggested reverse proxy, but you can use any reverse proxy of your choice (e.g., Nginx).
 
 ## Table of Contents
 
@@ -126,7 +126,7 @@ gatherUsageStats = false
 
 ## Prompts Configuration 
 
-askUOS's wording — what the bot says, what it's allowed to answer, how tools are described to it — comes from three different places, each with a different audience. This guide explains which is which, so you edit the right one.
+ask.HS's wording — what the bot says, what it's allowed to answer, how tools are described to it — comes from three different places, each with a different audience. This guide explains which is which, so you edit the right one.
 
 ### 1. Internal prompts — not for you to configure
 
@@ -138,7 +138,7 @@ These are implementation details of the graph's own control flow: a description 
 
 **Where:** `prompts_example/` (copy to `prompts/` to activate your changes)
 
-This is the bot's actual personality and guardrails: the system prompts that define what it is, what it's allowed to talk about, how it should ask clarifying questions, and how it should use retrieved context — plus a couple of short, always-active tool descriptions. These apply to every installation regardless of which optional tools or MCP integrations are turned on, so **every institution adopting askUOS should review and adjust these**, not just leave the shipped University of Osnabrück wording in place.
+This is the bot's actual personality and guardrails: the system prompts that define what it is, what it's allowed to talk about, how it should ask clarifying questions, and how it should use retrieved context — plus a couple of short, always-active tool descriptions. These apply to every installation regardless of which optional tools or MCP integrations are turned on, so **every institution adopting ask.HS should review and adjust these**, not just leave the shipped University of Osnabrück wording in place.
 
 Layout: one `.md` file per long prompt, per language (`prompts/en/system_message.md`, `prompts/de/system_message.md`, etc.), plus a short `strings.yaml` per language for the couple of always-on tool descriptions.
 
@@ -197,7 +197,7 @@ If a tool/agent is disabled (`activate: False` / `enabled: False`), its prompt f
 
 Create `docker-compose.yml`:
 
-The easiest way to install askUOS is using Docker Compose. Follow this example: [`docker-compose.prod.example.yml`](docker-compose.prod.example.yml).
+The easiest way to install ask.HS is using Docker Compose. Follow this example: [`docker-compose.prod.example.yml`](docker-compose.prod.example.yml).
 
 To use the example configuration:
 
@@ -296,7 +296,7 @@ docker compose up -d
 To rollback, specify a previous image tag in the docker-compose.yml file:
 
 ```yaml
-image: ghcr.io/virtuos/askuos:previous-version
+image: ghcr.io/virtuos/askhs:previous-version
 
 ```
 

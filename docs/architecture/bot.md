@@ -1,6 +1,6 @@
 # Bot Architecture
 
-The ask.UOS chatbot uses a **state-based graph architecture** implemented with LangGraph for decision-making and conversation flow management.
+The ask.HS chatbot uses a **state-based graph architecture** implemented with LangGraph for decision-making and conversation flow management.
 
 ## AI Agent Framework
 
@@ -154,7 +154,7 @@ graph LR
 
 ## Core Architecture Objective
 
-The core architecture of ask.UOS is designed to:
+The core architecture of ask.HS is designed to:
 - Route user queries through a state-based graph for decision-making
 - Integrate external tools for document and web search
 - Maintain conversation context and optimize performance

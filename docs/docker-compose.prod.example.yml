@@ -4,7 +4,7 @@
 
 services:
   app_streamlit:
-    image: ghcr.io/virtuos/askuos # Provide the version you want to deploy
+    image: ghcr.io/virtuos/askhs # Provide the version you want to deploy
     command: >
       bash -c "
         streamlit run ./ui/start.py --server.port 8501
@@ -27,7 +27,7 @@ services:
 
   
   app_worker:
-    image: ghcr.io/virtuos/askuos # Provide the version you want to deploy
+    image: ghcr.io/virtuos/askhs # Provide the version you want to deploy
 
     command: >
       bash -c "

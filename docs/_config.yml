@@ -4,7 +4,7 @@ To make this documentation available through GitHub Pages, add the following con
 
 ```yaml
 # _config.yml
-title: ask.UOS Documentation
+title: ask.HS Documentation
 description: AI chatbot for applicants and students
 baseurl: ""
 url: "https://your-username.github.io"
